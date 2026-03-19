@@ -12,3 +12,31 @@ This configuration class contains the high-level options for a new training run.
 - `num_classes`: Number of output segmentation classes. The current classes are:
 ("BG", "Forb", "Graminoid", "Woody", "Litter")
 - `freeze_batchnorm`: Boolean flag that determines whether batch normalization layers are frozen during training.
+### Data Config
+Defines how the dataset is loaded, split, sampled, and fed into the training pipeline. This configuration controls patch extraction, caching, data loader performance, and class balancing to ensure efficient and stable training.
+
+**Dataset & Splitting**
+- `root_dir`: Root path to the dataset.
+- `train_val_split`: Fraction of data reserved for validation.
+- `split_seed`: Seed for deterministic train/validation splits.
+
+**Patch Extraction**
+- `patch_size`: Size of square patches extracted from the image.
+- `overlap`: Overlap between adjacent patches to reduce edge artifacts.
+- `train_ignore_edge_band`/`val_ignore_edge_band`: Number of pixels near borders ignored during training/validation.
+- `rotate_mask_if_swapped`: Ensures masks remain aligned if width/height are swapped during preprocessing.
+
+**Caching**
+- `train_cache_capacity / val_cache_capacity`: Number of samples cached in memory to reduce disk I/O during training and validation.
+
+**Data Loading Performance**
+- `num_workers_train / num_workers_val`: Number of parallel workers for data loading.
+- `prefetch_factor_train / prefetch_factor_val`: Number of batches prefetched per worker.
+- `pin_memory`: Enables faster GPU transfer by using pinned (page-locked) memory.
+
+**Batching**
+- `train_batch_size / val_batch_size`: Number of samples per batch during training and validation.
+
+**Class Balancing / Sampling**
+- `class_index_min_pixels`: Minimum number of pixels required for a class to be considered present in a patch.
+- `class_sampler_per_class`: Number of samples drawn per class to balance class representation during training.
